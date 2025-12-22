@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À toi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=Karla:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Karla', sans-serif;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .fade-up {
+      animation: fadeUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .soft-shadow {
+      box-shadow: 0 2px 20px rgba(139, 115, 99, 0.08);
+    }
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(139, 115, 99, 0.12);
+    }
+    .glass {
+      background: rgba(255, 252, 250, 0.85);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app-container" class="h-full w-full overflow-auto" style="background: linear-gradient(165deg, #fdfcfb 0%, #f7f3ef 40%, #f0ebe4 100%);"><!-- Navigation discrète -->
+   <header class="sticky top-0 z-50 glass border-b border-stone-200/40">
+    <nav class="max-w-3xl mx-auto px-5 py-4">
+     <div class="flex items-center justify-between"><button onclick="navigateTo('accueil')" class="flex items-center gap-2.5 group" aria-label="Retour à l'accueil">
+       <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #e8ddd4 0%, #d4c4b5 100%);"><span class="text-base">🌿</span>
+       </div><span id="logo-text" class="font-serif text-lg tracking-wide" style="color: #6b5c4c;">À toi</span> </button>
+      <div class="flex items-center gap-0.5"><button onclick="navigateTo('accueil')" class="nav-link px-3 py-2 text-sm rounded-lg transition-all" style="color: #8b7355;" data-section="accueil">Accueil</button> <button onclick="navigateTo('comprendre')" class="nav-link px-3 py-2 text-sm rounded-lg transition-all" style="color: #8b7355;" data-section="comprendre">Comprendre</button> <button onclick="navigateTo('partager')" class="nav-link px-3 py-2 text-sm rounded-lg transition-all" style="color: #8b7355;" data-section="partager">Partager</button> <button onclick="navigateTo('ressources')" class="nav-link px-3 py-2 text-sm rounded-lg transition-all" style="color: #8b7355;" data-section="ressources">Aide</button>
+      </div>
+     </div>
+    </nav>
+   </header>
+   <main><!-- Section Accueil -->
+    <section id="section-accueil" class="min-h-screen px-5 py-16">
+     <div class="max-w-2xl mx-auto"><!-- Héro -->
+      <div class="text-center mb-20 pt-8">
+       <div class="fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm mb-8" style="background: rgba(139, 115, 85, 0.08); color: #8b7355;"><span>🤍</span> <span id="tagline-text">Un espace rien que pour vous</span>
+       </div>
+       <h1 id="welcome-text" class="fade-up delay-1 font-serif text-4xl md:text-5xl leading-tight mb-8" style="color: #4a4039;">Vous méritez d'être entendue</h1>
+       <p class="fade-up delay-2 text-lg leading-relaxed max-w-lg mx-auto" style="color: #7a6b5a;">Ici, vous pouvez explorer vos ressentis en toute sécurité, à votre rythme, sans jugement ni pression.</p>
+      </div><!-- Cartes d'accès rapide -->
+      <div class="grid md:grid-cols-3 gap-5 mb-16"><button onclick="navigateTo('comprendre')" class="fade-up delay-2 hover-lift text-left p-6 rounded-2xl soft-shadow border" style="background: #fffcfa; border-color: #e8e0d8;">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background: linear-gradient(135deg, #f5ebe3 0%, #ead9c9 100%);"><span class="text-2xl">💭</span>
+        </div><h3 class="font-serif text-xl mb-2" style="color: #4a4039;">Mieux comprendre</h3><p class="text-sm" style="color: #9a8b7a;">Explorer vos émotions avec douceur</p></button> <button onclick="navigateTo('partager')" class="fade-up delay-3 hover-lift text-left p-6 rounded-2xl soft-shadow border" style="background: #fffcfa; border-color: #e8e0d8;">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background: linear-gradient(135deg, #e5efe8 0%, #c9ddd0 100%);"><span class="text-2xl">🌿</span>
+        </div><h3 class="font-serif text-xl mb-2" style="color: #4a4039;">Échanger</h3><p class="text-sm" style="color: #9a8b7a;">Partager en toute confidentialité</p></button> <button onclick="navigateTo('ressources')" class="fade-up delay-4 hover-lift text-left p-6 rounded-2xl soft-shadow border" style="background: #fffcfa; border-color: #e8e0d8;">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background: linear-gradient(135deg, #f9ede5 0%, #f0d9c8 100%);"><span class="text-2xl">🤝</span>
+        </div><h3 class="font-serif text-xl mb-2" style="color: #4a4039;">Trouver de l'aide</h3><p class="text-sm" style="color: #9a8b7a;">Ressources et soutien disponibles</p></button>
+      </div><!-- Citation apaisante -->
+      <div class="fade-up delay-4 text-center p-8 rounded-2xl" style="background: rgba(139, 115, 85, 0.04);">
+       <p class="italic text-lg" style="color: #7a6b5a;">« Ce que vous ressentez compte. Prenez le temps dont vous avez besoin. »</p>
+      </div>
+     </div>
+    </section><!-- Section Comprendre -->
+    <section id="section-comprendre" class="min-h-screen px-5 py-16 hidden">
+     <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-12">
+       <h2 class="font-serif text-3xl mb-4" style="color: #4a4039;">Mieux comprendre</h2>
+       <p style="color: #7a6b5a;">Explorez ces thèmes à votre rythme. Il n'y a pas de bonne ou mauvaise façon d'avancer.</p>
+      </div>
+      <div id="themes-list" class="space-y-4"><!-- Thèmes générés par JS -->
+      </div><!-- Vue détaillée d'un thème -->
+      <div id="theme-detail-view" class="hidden"><button onclick="fermerTheme()" class="flex items-center gap-2 mb-8 transition-colors" style="color: #8b7355;">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg><span>Retour aux thèmes</span> </button>
+       <div id="theme-detail-content" class="p-8 rounded-2xl soft-shadow border" style="background: #fffcfa; border-color: #e8e0d8;"><!-- Contenu dynamique -->
+       </div>
+      </div>
+     </div>
+    </section><!-- Section Partager -->
+    <section id="section-partager" class="min-h-screen px-5 py-16 hidden">
+     <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-10">
+       <h2 class="font-serif text-3xl mb-4" style="color: #4a4039;">Espace de partage</h2>
+       <p style="color: #7a6b5a;">Un lieu sûr pour exprimer ce que vous traversez, sous un pseudonyme de votre choix.</p>
+      </div><!-- Choix du pseudonyme -->
+      <div class="p-6 rounded-2xl soft-shadow border mb-6" style="background: #fffcfa; border-color: #e8e0d8;"><label for="input-pseudo" class="block text-sm mb-2" style="color: #6b5c4c;">Votre pseudonyme</label>
+       <div class="flex gap-3"><input type="text" id="input-pseudo" placeholder="Ex: DouxeSérénité, LueurCalme..." class="flex-1 px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 transition-all" style="background: #faf7f4; border-color: #e0d6cc; color: #4a4039;" maxlength="25"> <button onclick="genererPseudo()" class="px-4 py-3 rounded-xl text-sm transition-colors" style="background: #f0e8df; color: #6b5c4c;"> Suggestion ✨ </button>
+       </div>
+      </div><!-- Formulaire de partage -->
+      <div class="p-6 rounded-2xl soft-shadow border mb-8" style="background: #fffcfa; border-color: #e8e0d8;"><label for="select-theme" class="block text-sm mb-2" style="color: #6b5c4c;">À propos de...</label> <select id="select-theme" class="w-full px-4 py-3 rounded-xl border focus:outline-none mb-5" style="background: #faf7f4; border-color: #e0d6cc; color: #4a4039;"> <option value="general">Simplement partager</option> <option value="emotions">Ce que je ressens</option> <option value="limites">Poser des limites</option> <option value="guerison">Mon chemin de guérison</option> <option value="aide">Besoin de soutien</option> </select> <label for="input-message" class="block text-sm mb-2" style="color: #6b5c4c;">Votre message</label> <textarea id="input-message" rows="4" placeholder="Prenez votre temps... Partagez ce qui vous tient à cœur, sans pression." class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 resize-none transition-all" style="background: #faf7f4; border-color: #e0d6cc; color: #4a4039;"></textarea>
+       <div class="flex justify-between items-center mt-5">
+        <p class="text-xs" style="color: #a99b8a;">Votre identité reste protégée. Seul votre pseudonyme apparaîtra.</p><button id="btn-partager" onclick="partagerMessage()" class="px-6 py-3 rounded-xl text-white font-medium transition-all" style="background: linear-gradient(135deg, #a08872 0%, #8b7355 100%);"> Partager 🤍 </button>
+       </div>
+      </div><!-- Messages partagés -->
+      <div id="messages-list" class="space-y-4">
+       <div class="text-center py-16">
+        <p style="color: #a99b8a;">Chargement des témoignages...</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section Ressources -->
+    <section id="section-ressources" class="min-h-screen px-5 py-16 hidden">
+     <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-12">
+       <h2 class="font-serif text-3xl mb-4" style="color: #4a4039;">Aide et ressources</h2>
+       <p style="color: #7a6b5a;">Vous n'avez pas à traverser cela seule. De l'aide existe.</p>
+      </div><!-- Alerte urgence -->
+      <div class="p-6 rounded-2xl mb-8 border" style="background: linear-gradient(135deg, #fdf2ed 0%, #fce8e0 100%); border-color: #f0d0c0;">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: #f8e0d5;"><span class="text-xl">🆘</span>
+        </div>
+        <div class="flex-1">
+         <h3 class="font-serif text-xl mb-2" style="color: #4a4039;">En cas de danger immédiat</h3>
+         <p class="mb-4" style="color: #7a6b5a;">Votre sécurité est prioritaire. N'hésitez pas à appeler.</p>
+         <div class="flex flex-wrap gap-2"><a href="tel:17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-white text-sm font-medium" style="background: #c9735c;"> <span>📞</span> Urgences : 17 </a> <a href="tel:3919" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border" style="background: #fffcfa; color: #6b5c4c; border-color: #e0d6cc;"> <span>💜</span> 3919 - Violences Femmes </a>
+         </div>
+        </div>
+       </div>
+      </div><!-- Lignes d'écoute -->
+      <div class="grid md:grid-cols-2 gap-5 mb-8">
+       <div class="p-6 rounded-2xl soft-shadow border" style="background: #fffcfa; border-color: #e8e0d8;">
+        <div class="flex items-center gap-3 mb-5">
+         <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background: #e8f0f5;"><span class="text-lg">📱</span>
+         </div>
+         <h3 class="font-serif text-lg" style="color: #4a4039;">Lignes d'écoute</h3>
+        </div>
+        <ul class="space-y-3 text-sm">
+         <li class="flex justify-between items-center py-2 border-b" style="border-color: #f0e8e0;"><span style="color: #6b5c4c;">Violences Femmes Info</span> <a href="tel:3919" target="_blank" rel="noopener noreferrer" style="color: #a08872;">3919</a></li>
+         <li class="flex justify-between items-center py-2 border-b" style="border-color: #f0e8e0;"><span style="color: #6b5c4c;">SOS Viol Femmes</span> <a href="tel:0800059595" target="_blank" rel="noopener noreferrer" style="color: #a08872;">0 800 05 95 95</a></li>
+         <li class="flex justify-between items-center py-2"><span style="color: #6b5c4c;">Fil Santé Jeunes</span> <a href="tel:0800235236" target="_blank" rel="noopener noreferrer" style="color: #a08872;">0 800 235 236</a></li>
+        </ul>
+       </div>
+       <div class="p-6 rounded-2xl soft-shadow border" style="background: #fffcfa; border-color: #e8e0d8;">
+        <div class="flex items-center gap-3 mb-5">
+         <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background: #e8f2e8;"><span class="text-lg">🌐</span>
+         </div>
+         <h3 class="font-serif text-lg" style="color: #4a4039;">En ligne</h3>
+        </div>
+        <ul class="space-y-3 text-sm">
+         <li class="flex justify-between items-center py-2 border-b" style="border-color: #f0e8e0;"><span style="color: #6b5c4c;">arretonslesviolences.gouv.fr</span> <span style="color: #a99b8a;">Chat 24h/24</span></li>
+         <li class="flex justify-between items-center py-2 border-b" style="border-color: #f0e8e0;"><span style="color: #6b5c4c;">solidaritefemmes.org</span> <span style="color: #a99b8a;">Écoute</span></li>
+         <li class="flex justify-between items-center py-2"><span style="color: #6b5c4c;">commentonsaime.fr</span> <span style="color: #a99b8a;">Ressources</span></li>
+        </ul>
+       </div>
+      </div><!-- Conseils de sécurité -->
+      <div class="p-6 rounded-2xl soft-shadow border mb-8" style="background: #fffcfa; border-color: #e8e0d8;">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background: #f5efe8;"><span class="text-lg">🛡️</span>
+        </div>
+        <h3 class="font-serif text-lg" style="color: #4a4039;">Conseils de sécurité</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-4 text-sm" style="color: #6b5c4c;">
+        <div class="flex items-start gap-3"><span style="color: #a08872;">•</span>
+         <p>Utilisez la navigation privée et effacez votre historique après consultation</p>
+        </div>
+        <div class="flex items-start gap-3"><span style="color: #a08872;">•</span>
+         <p>Enregistrez les numéros importants sous d'autres noms dans votre téléphone</p>
+        </div>
+        <div class="flex items-start gap-3"><span style="color: #a08872;">•</span>
+         <p>Préparez un sac avec des affaires essentielles chez une personne de confiance</p>
+        </div>
+        <div class="flex items-start gap-3"><span style="color: #a08872;">•</span>
+         <p>Faites confiance à votre instinct — vous connaissez votre situation</p>
+        </div>
+       </div>
+      </div><!-- Message de soutien -->
+      <div class="text-center py-8">
+       <p class="italic" style="color: #8b7355;">« Demander de l'aide est un acte de courage. Vous méritez d'être accompagnée. »</p>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+    // Configuration par défaut
+    const defaultConfig = {
+      app_title: 'À toi',
+      welcome_message: 'Vous méritez d\'être entendue',
+      tagline: 'Un espace rien que pour vous',
+      background_color: '#fdfcfb',
+      surface_color: '#fffcfa',
+      text_color: '#4a4039',
+      primary_action_color: '#8b7355',
+      secondary_action_color: '#a99b8a'
+    };
+
+    // Données des thèmes
+    const themesData = [
+      {
+        id: 'emotions',
+        icone: '💭',
+        titre: 'Comprendre vos émotions',
+        sousTitre: 'C\'est normal de se sentir perdue face à ce que l\'on vit',
+        gradient: 'linear-gradient(135deg, #f0e8f5 0%, #e8ddf0 100%)',
+        contenu: `
+          <h3 class="font-serif text-2xl mb-6" style="color: #4a4039;">Comprendre vos émotions</h3>
+          <p class="mb-6 leading-relaxed" style="color: #6b5c4c;">Ce que vous ressentez est légitime, même si cela vous semble contradictoire. Il est tout à fait normal d'éprouver de l'amour et de la peur en même temps, ou de l'espoir mêlé d'épuisement.</p>
+          <div class="space-y-4 mb-8">
+            <div class="p-5 rounded-xl" style="background: #faf7f4;">
+              <h4 class="font-medium mb-2" style="color: #4a4039;">🌊 Vous ressentez peut-être...</h4>
+              <p class="text-sm" style="color: #6b5c4c;">De la confusion, de la culpabilité, de la honte, de la peur, de l'espoir, de l'amour, de la colère, de la tristesse, un vide... ou tout cela à la fois.</p>
+            </div>
+            <div class="p-5 rounded-xl" style="background: #faf7f4;">
+              <h4 class="font-medium mb-2" style="color: #4a4039;">💚 Rappelez-vous...</h4>
+              <p class="text-sm" style="color: #6b5c4c;">Vos émotions sont des messagères, pas des juges. Elles essaient de vous dire quelque chose d'important sur vos besoins.</p>
+            </div>
+          </div>
+          <p class="text-sm italic" style="color: #8b7355;">Prenez le temps de respirer. Vous n'êtes pas obligée d'avoir toutes les réponses maintenant.</p>
+        `
+      },
+      {
+        id: 'schemas',
+        icone: '🔄',
+        titre: 'Reconnaître les schémas',
+        sousTitre: 'Parfois, mettre des mots aide à y voir plus clair',
+        gradient: 'linear-gradient(135deg, #e5f0f5 0%, #d8e8f0 100%)',
+        contenu: `
+          <h3 class="font-serif text-2xl mb-6" style="color: #4a4039;">Reconnaître les schémas</h3>
+          <p class="mb-6 leading-relaxed" style="color: #6b5c4c;">Une relation saine vous fait vous sentir en sécurité, même lors de désaccords. Comprendre certains schémas peut vous aider à faire confiance à votre instinct.</p>
+          <div class="grid md:grid-cols-2 gap-4 mb-8">
+            <div class="p-5 rounded-xl" style="background: #f0f7f2;">
+              <h4 class="font-medium mb-3" style="color: #4a4039;">✨ Une relation saine...</h4>
+              <ul class="text-sm space-y-2" style="color: #6b5c4c;">
+                <li>• Respecte vos limites</li>
+                <li>• Soutient votre indépendance</li>
+                <li>• Vous laisse avoir d'autres relations</li>
+                <li>• Gère les conflits sans peur</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-xl" style="background: #fdf5f3;">
+              <h4 class="font-medium mb-3" style="color: #4a4039;">🚩 Signaux d'alerte...</h4>
+              <ul class="text-sm space-y-2" style="color: #6b5c4c;">
+                <li>• Comportement de contrôle</li>
+                <li>• Isolement de vos proches</li>
+                <li>• Marcher sur des œufs</li>
+                <li>• Retournement de la faute</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-sm italic" style="color: #8b7355;">Faites-vous confiance. Si quelque chose ne va pas, c'est important.</p>
+        `
+      },
+      {
+        id: 'limites',
+        icone: '🛡️',
+        titre: 'Poser des limites',
+        sousTitre: 'Vos besoins et vos limites comptent',
+        gradient: 'linear-gradient(135deg, #f5efe5 0%, #ede3d5 100%)',
+        contenu: `
+          <h3 class="font-serif text-2xl mb-6" style="color: #4a4039;">Poser des limites</h3>
+          <p class="mb-6 leading-relaxed" style="color: #6b5c4c;">Les limites ne sont pas des murs — ce sont des ponts vers des relations plus saines. Vous avez le droit de dire non, de vous sentir en sécurité, et d'être traitée avec respect.</p>
+          <div class="space-y-4 mb-8">
+            <div class="p-5 rounded-xl" style="background: #faf7f4;">
+              <h4 class="font-medium mb-2" style="color: #4a4039;">🌱 Commencer doucement...</h4>
+              <p class="text-sm" style="color: #6b5c4c;">« J'ai besoin de temps pour y réfléchir. » « Je ne suis pas à l'aise avec ça. » « J'ai besoin d'espace maintenant. »</p>
+            </div>
+            <div class="p-5 rounded-xl" style="background: #faf7f4;">
+              <h4 class="font-medium mb-2" style="color: #4a4039;">💪 N'oubliez pas...</h4>
+              <p class="text-sm" style="color: #6b5c4c;">Vous n'avez pas à justifier vos limites. « Non » est une phrase complète.</p>
+            </div>
+          </div>
+          <p class="text-sm italic" style="color: #8b7355;">Poser des limites est un acte d'amour envers vous-même.</p>
+        `
+      },
+      {
+        id: 'prendre-soin',
+        icone: '🌸',
+        titre: 'Prendre soin de soi',
+        sousTitre: 'Des gestes doux pour vous ressourcer',
+        gradient: 'linear-gradient(135deg, #fdf0f5 0%, #f8e0ea 100%)',
+        contenu: `
+          <h3 class="font-serif text-2xl mb-6" style="color: #4a4039;">Prendre soin de soi</h3>
+          <p class="mb-6 leading-relaxed" style="color: #6b5c4c;">La guérison n'est pas linéaire, et il n'y a pas de calendrier. De petits gestes de bienveillance envers vous-même peuvent faire une vraie différence.</p>
+          <div class="grid md:grid-cols-2 gap-4 mb-8">
+            <div class="p-5 rounded-xl" style="background: #faf7f4;">
+              <h4 class="font-medium mb-3" style="color: #4a4039;">🧘 Pour votre corps...</h4>
+              <ul class="text-sm space-y-2" style="color: #6b5c4c;">
+                <li>• Mouvements doux ou étirements</li>
+                <li>• Repos quand vous en avez besoin</li>
+                <li>• Nourriture et eau en quantité</li>
+                <li>• Exercices de respiration</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-xl" style="background: #faf7f4;">
+              <h4 class="font-medium mb-3" style="color: #4a4039;">💭 Pour votre esprit...</h4>
+              <ul class="text-sm space-y-2" style="color: #6b5c4c;">
+                <li>• Écrire vos pensées</li>
+                <li>• Contact avec des personnes sûres</li>
+                <li>• Limiter les sources de stress</li>
+                <li>• Vous parler avec douceur</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-sm italic" style="color: #8b7355;">Vous méritez soin et compassion — surtout de votre part.</p>
+        `
+      },
+      {
+        id: 'pas-seule',
+        icone: '🤝',
+        titre: 'Vous n\'êtes pas seule',
+        sousTitre: 'D\'autres ont traversé ce chemin avant vous',
+        gradient: 'linear-gradient(135deg, #e8f2ed 0%, #d5e8de 100%)',
+        contenu: `
+          <h3 class="font-serif text-2xl mb-6" style="color: #4a4039;">Vous n'êtes pas seule</h3>
+          <p class="mb-6 leading-relaxed" style="color: #6b5c4c;">Quoi que vous traversiez, d'autres ont ressenti la même confusion, la même peur, le même espoir. Il existe une communauté qui comprend.</p>
+          <div class="p-6 rounded-xl mb-8 border-l-4" style="background: #faf7f4; border-color: #c9a98c;">
+            <p class="italic mb-4" style="color: #4a4039;">« Je pensais être la seule à ressentir ça. Trouver d'autres personnes qui comprenaient a tout changé. »</p>
+            <p class="text-sm" style="color: #a99b8a;">— Anonyme</p>
+          </div>
+          <div class="p-5 rounded-xl" style="background: #faf7f4;">
+            <h4 class="font-medium mb-2" style="color: #4a4039;">💬 Des façons de vous connecter...</h4>
+            <p class="text-sm" style="color: #6b5c4c;">Groupes de soutien, lignes d'écoute, amies de confiance, thérapeutes, ou notre espace de partage anonyme ici.</p>
+          </div>
+          <p class="text-sm italic mt-6" style="color: #8b7355;">Demander de l'aide est courageux. Vous méritez d'être soutenue.</p>
+        `
+      }
+    ];
+
+    // Mots pour les pseudonymes
+    const motsPseudo = [
+      ['Douce', 'Calme', 'Sereine', 'Tendre', 'Libre', 'Forte', 'Lumineuse', 'Paisible', 'Brave', 'Sage'],
+      ['Étoile', 'Lueur', 'Brise', 'Aurore', 'Fleur', 'Lune', 'Rivière', 'Plume', 'Harmonie', 'Espoir']
+    ];
+
+    // État de l'application
+    let messagesData = [];
+    let sectionActuelle = 'accueil';
+
+    // Navigation
+    function navigateTo(section) {
+      sectionActuelle = section;
+      
+      document.querySelectorAll('section[id^="section-"]').forEach(el => {
+        el.classList.add('hidden');
+      });
+      
+      const sectionEl = document.getElementById('section-' + section);
+      if (sectionEl) {
+        sectionEl.classList.remove('hidden');
+      }
+      
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isActive = btn.dataset.section === section;
+        btn.style.background = isActive ? 'rgba(139, 115, 85, 0.1)' : 'transparent';
+        btn.style.fontWeight = isActive ? '500' : '400';
+      });
+      
+      if (section === 'comprendre') {
+        fermerTheme();
+      }
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Afficher les thèmes
+    function afficherThemes() {
+      const container = document.getElementById('themes-list');
+      container.innerHTML = themesData.map((theme, i) => `
+        <button onclick="ouvrirTheme('${theme.id}')" class="fade-up hover-lift w-full text-left p-6 rounded-2xl soft-shadow border" style="background: #fffcfa; border-color: #e8e0d8; animation-delay: ${i * 0.1}s;">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: ${theme.gradient};">
+              <span class="text-2xl">${theme.icone}</span>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-serif text-lg mb-1" style="color: #4a4039;">${theme.titre}</h3>
+              <p class="text-sm" style="color: #9a8b7a;">${theme.sousTitre}</p>
+            </div>
+            <svg class="w-5 h-5 flex-shrink-0" style="color: #c9bba8;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // Ouvrir un thème
+    function ouvrirTheme(id) {
+      const theme = themesData.find(t => t.id === id);
+      if (!theme) return;
+      
+      document.getElementById('themes-list').classList.add('hidden');
+      document.getElementById('theme-detail-view').classList.remove('hidden');
+      document.getElementById('theme-detail-content').innerHTML = theme.contenu;
+    }
+
+    // Fermer un thème
+    function fermerTheme() {
+      document.getElementById('themes-list').classList.remove('hidden');
+      document.getElementById('theme-detail-view').classList.add('hidden');
+    }
+
+    // Générer un pseudonyme
+    function genererPseudo() {
+      const mot1 = motsPseudo[0][Math.floor(Math.random() * motsPseudo[0].length)];
+      const mot2 = motsPseudo[1][Math.floor(Math.random() * motsPseudo[1].length)];
+      document.getElementById('input-pseudo').value = mot1 + mot2;
+    }
+
+    // Échapper le HTML
+    function echapperHtml(texte) {
+      const div = document.createElement('div');
+      div.textContent = texte;
+      return div.innerHTML;
+    }
+
+    // Formater le temps
+    function formaterTemps(timestamp) {
+      if (!timestamp) return 'À l\'instant';
+      const date = new Date(timestamp);
+      const maintenant = new Date();
+      const diff = maintenant - date;
+      
+      if (diff < 60000) return 'À l\'instant';
+      if (diff < 3600000) return 'Il y a ' + Math.floor(diff / 60000) + ' min';
+      if (diff < 86400000) return 'Il y a ' + Math.floor(diff / 3600000) + 'h';
+      return 'Il y a ' + Math.floor(diff / 86400000) + 'j';
+    }
+
+    // Afficher les messages
+    function afficherMessages() {
+      const container = document.getElementById('messages-list');
+      
+      if (messagesData.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5" style="background: #f5efe8;">
+              <span class="text-2xl">🌿</span>
+            </div>
+            <p class="mb-2" style="color: #7a6b5a;">Cet espace vous attend.</p>
+            <p class="text-sm" style="color: #a99b8a;">Soyez la première à partager votre ressenti.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const labels = {
+        general: 'Partage',
+        emotions: 'Ressenti',
+        limites: 'Limites',
+        guerison: 'Guérison',
+        aide: 'Soutien'
+      };
+
+      container.innerHTML = messagesData.map(msg => `
+        <div class="fade-up p-6 rounded-2xl soft-shadow border" style="background: #fffcfa; border-color: #e8e0d8;">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #f0e8df 0%, #e5d9cc 100%);">
+                <span class="text-sm">🌿</span>
+              </div>
+              <div>
+                <p class="font-medium" style="color: #4a4039;">${echapperHtml(msg.pseudonym)}</p>
+                <p class="text-xs" style="color: #a99b8a;">${formaterTemps(msg.timestamp)}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs" style="background: #f5efe8; color: #8b7355;">${labels[msg.theme] || 'Partage'}</span>
+          </div>
+          <p class="leading-relaxed mb-4" style="color: #5a5048;">${echapperHtml(msg.message)}</p>
+          <button onclick="envoyerCoeur('${msg.__backendId}')" class="flex items-center gap-2 text-sm transition-colors" style="color: #a99b8a;">
+            <span>🤍</span>
+            <span>${msg.hearts || 0} cœur${(msg.hearts || 0) > 1 ? 's' : ''}</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Partager un message
+    async function partagerMessage() {
+      const pseudo = document.getElementById('input-pseudo').value.trim();
+      const message = document.getElementById('input-message').value.trim();
+      const theme = document.getElementById('select-theme').value;
+      const btn = document.getElementById('btn-partager');
+
+      if (!pseudo) {
+        document.getElementById('input-pseudo').focus();
+        return;
+      }
+      if (!message) {
+        document.getElementById('input-message').focus();
+        return;
+      }
+
+      if (messagesData.length >= 999) {
+        btn.textContent = 'Limite atteinte';
+        setTimeout(() => { btn.textContent = 'Partager 🤍'; }, 2500);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours...';
+
+      const result = await window.dataSdk.create({
+        type: 'message',
+        pseudonym: pseudo,
+        message: message,
+        theme: theme,
+        timestamp: new Date().toISOString(),
+        hearts: 0
+      });
+
+      if (result.isOk) {
+        document.getElementById('input-message').value = '';
+        btn.textContent = 'Partagé 💕';
+        setTimeout(() => { btn.textContent = 'Partager 🤍'; btn.disabled = false; }, 2000);
+      } else {
+        btn.textContent = 'Réessayer';
+        setTimeout(() => { btn.textContent = 'Partager 🤍'; btn.disabled = false; }, 2000);
+      }
+    }
+
+    // Envoyer un cœur
+    async function envoyerCoeur(id) {
+      const msg = messagesData.find(m => m.__backendId === id);
+      if (!msg) return;
+      
+      await window.dataSdk.update({
+        ...msg,
+        hearts: (msg.hearts || 0) + 1
+      });
+    }
+
+    // Gestionnaire de données
+    const dataHandler = {
+      onDataChanged(data) {
+        messagesData = data
+          .filter(d => d.type === 'message')
+          .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        afficherMessages();
+      }
+    };
+
+    // Mise à jour de la configuration
+    async function onConfigChange(config) {
+      const titre = config.app_title || defaultConfig.app_title;
+      const bienvenue = config.welcome_message || defaultConfig.welcome_message;
+      const accroche = config.tagline || defaultConfig.tagline;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const fontFamily = config.font_family || 'Playfair Display';
+      const fontSize = config.font_size || 16;
+
+      // Textes
+      document.getElementById('logo-text').textContent = titre;
+      document.getElementById('welcome-text').textContent = bienvenue;
+      document.getElementById('tagline-text').textContent = accroche;
+
+      // Couleurs
+      const appContainer = document.getElementById('app-container');
+      appContainer.style.background = `linear-gradient(165deg, ${bgColor} 0%, ${ajusterCouleur(bgColor, -3)} 40%, ${ajusterCouleur(bgColor, -8)} 100%)`;
+
+      document.querySelectorAll('.soft-shadow').forEach(el => {
+        el.style.backgroundColor = surfaceColor;
+      });
+
+      document.body.style.color = textColor;
+      document.querySelectorAll('[style*="color: #4a4039"]').forEach(el => {
+        el.style.color = textColor;
+      });
+
+      const btnPartager = document.getElementById('btn-partager');
+      if (btnPartager) {
+        btnPartager.style.background = `linear-gradient(135deg, ${ajusterCouleur(primaryColor, 15)} 0%, ${primaryColor} 100%)`;
+      }
+
+      // Polices
+      document.querySelectorAll('.font-serif').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, Georgia, serif`;
+      });
+
+      document.body.style.fontSize = `${fontSize}px`;
+    }
+
+    function ajusterCouleur(hex, montant) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const r = Math.max(0, Math.min(255, (num >> 16) + montant));
+      const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + montant));
+      const b = Math.max(0, Math.min(255, (num & 0x0000FF) + montant));
+      return '#' + (0x1000000 + r * 0x10000 + g * 0x100 + b).toString(16).slice(1);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || 'Playfair Display',
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || 16,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['app_title', config.app_title || defaultConfig.app_title],
+        ['welcome_message', config.welcome_message || defaultConfig.welcome_message],
+        ['tagline', config.tagline || defaultConfig.tagline]
+      ]);
+    }
+
+    // Initialisation
+    async function initialiser() {
+      afficherThemes();
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+
+      if (window.dataSdk) {
+        await window.dataSdk.init(dataHandler);
+      }
+    }
+
+    initialiser();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b21c3dfd184018c',t:'MTc2NjQyOTAxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
